@@ -1,7 +1,6 @@
 # CloudQuiz — Scalable Cloud-Based Online Examination Service
 
 **Project type:** Docker / microservices-style cloud application (basic cloud deployment level)  
-**Student ID:** 2025-37299  
 **Architecture:** Stateless application replicas + Nginx load balancer + PostgreSQL database  
 **Main stack:** Python, FastAPI, SQLAlchemy, PostgreSQL, Docker Compose, Nginx
 
@@ -92,7 +91,14 @@ docker compose up -d --scale quiz-api=3
 From the project folder, run:
 
 ```bash
-python3 scripts/load_test.py --requests 60 --workers 12
+docker run --rm \
+  -v "$PWD:/work:ro" \
+  -w /work \
+  python:3.12-slim \
+  python scripts/load_test.py \
+  --url http://host.docker.internal:8080/api/status \
+  --requests 60 \
+  --workers 12
 ```
 
 The script sends concurrent requests through Nginx and counts the application container IDs returned by `/api/status`. The exact distribution and response times depend on your Mac and current load; record the values produced by your own run. Do not present sample or expected values as measured results.
