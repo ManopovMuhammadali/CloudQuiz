@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>CloudQuiz — Cloud Examination Service</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CloudQuiz home"><span class="brand-mark">CQ</span><span>Cloud<span class="brand-light">Quiz</span></span></a>
+      <div class="live-status"><span class="pulse"></span><span id="system-label">Checking cloud services...</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">CLOUD-NATIVE LEARNING DEMO <span>•</span> LIVE SERVICE</div>
+        <h1>Test your cloud<br><span>computing knowledge.</span></h1>
+        <p class="hero-copy">A lightweight online examination service running across container replicas with shared persistent storage.</p>
+        <div class="hero-meta"><span>05 QUESTIONS</span><i></i><span>INSTANT RESULTS</span><i></i><span>LIVE CLOUD STATUS</span></div>
+      </section>
+
+      <section class="layout">
+        <div class="main-card" id="quiz-card">
+          <div class="card-heading"><div><div class="section-kicker">KNOWLEDGE CHECK</div><h2>Cloud fundamentals</h2></div><div class="question-count" id="question-count">Loading...</div></div>
+          <form id="quiz-form">
+            <label class="name-label" for="student-name">Your name</label>
+            <input id="student-name" name="student_name" maxlength="32" minlength="2" placeholder="Enter your name" required>
+            <div id="questions" class="questions"><div class="loading-line">Loading question set...</div></div>
+            <button class="primary-btn" id="submit-btn" type="submit">Submit answers <span>→</span></button>
+            <p class="form-note">Your result is saved in the shared database.</p>
+          </form>
+          <div id="result" class="result hidden" aria-live="polite"></div>
+        </div>
+
+        <aside class="side-column">
+          <div class="side-card cloud-card">
+            <div class="section-kicker">CLOUD RUNTIME</div>
+            <h3>Service health</h3>
+            <div class="health-row"><span>Application</span><strong class="status-good" id="app-health">Checking</strong></div>
+            <div class="health-row"><span>Database</span><strong class="status-good" id="db-health">Checking</strong></div>
+            <div class="health-row"><span>Active instance</span><strong class="instance-code" id="instance-id">—</strong></div>
+            <div class="health-row"><span>Requests on instance</span><strong id="instance-requests">—</strong></div>
+            <div class="instance-history" id="instance-history" aria-label="Recent application instances"></div>
+            <p class="side-note">Refreshes automatically. Different instance IDs show requests being served by separate containers.</p>
+          </div>
+          <div class="side-card leaderboard-card">
+            <div class="section-kicker">RECENT RESULTS</div>
+            <h3>Leaderboard</h3>
+            <div id="leaderboard" class="leaderboard"><div class="muted">No submissions yet.</div></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer><span>CloudQuiz · Solo Cloud Computing Project</span><span>Docker · FastAPI · PostgreSQL · Nginx</span></footer>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

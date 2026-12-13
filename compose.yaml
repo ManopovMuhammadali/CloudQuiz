@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cloudquiz}
+      POSTGRES_USER: ${POSTGRES_USER:-cloudquiz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudquiz_local_only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cloudquiz} -d ${POSTGRES_DB:-cloudquiz}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    networks: [cloudquiz_net]
+
+  quiz-api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cloudquiz}:${POSTGRES_PASSWORD:-cloudquiz_local_only}@db:5432/${POSTGRES_DB:-cloudquiz}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks: [cloudquiz_net]
+
+  load-balancer:
+    image: nginx:1.27.5-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - quiz-api
+    restart: unless-stopped
+    networks: [cloudquiz_net]
+
+volumes:
+  postgres_data:
+    name: cloudquiz_postgres_data
+
+networks:
+  cloudquiz_net:
+    name: cloudquiz_network
+    driver: bridge
