@@ -1,0 +1,53 @@
+CLOUDQUIZ — LOCAL VERIFICATION RESULTS
+
+Verification date: November 26, 2026
+Environment: Docker Desktop on macOS
+Deployment: Local Docker Compose
+
+1. AUTOMATED TESTS
+Tests passed: 7/7
+Test environment: Python 3.12 container
+Database: Isolated SQLite test database
+
+2. LOAD BALANCING
+Application replicas: 3
+Total requests: 60
+Concurrent workers: 12
+Successful requests: 60
+Failed requests: 0
+
+Request distribution:
+Replica 1: 21
+Replica 2: 18
+Replica 3: 21
+
+Average response time: 17.2 ms
+Median response time: 12.3 ms
+
+3. REPLICA FAILURE TEST
+One application replica was stopped.
+After Nginx refreshed its Docker DNS records:
+Successful status requests: 30/30
+Remaining application replicas continued serving requests.
+Stopped replica was restarted afterward.
+
+4. DATABASE PERSISTENCE
+A sample quiz result was submitted.
+The PostgreSQL container was recreated without deleting its named volume.
+The saved result remained available in the leaderboard.
+
+5. BROWSER AND API VERIFICATION
+Verified:
+- Quiz interface
+- Application health endpoint
+- Database connectivity
+- Question retrieval
+- Quiz submission
+- Leaderboard
+- Runtime instance identification
+
+6. LIMITATIONS
+- Tested on local Docker Compose.
+- No public cloud deployment was performed.
+- PostgreSQL is a single database instance.
+- Performance measurements are specific to this test run.
