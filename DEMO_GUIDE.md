@@ -1,8 +1,16 @@
 # CloudQuiz — Live Demo and Q&A Preparation
 
-## Your slot
+## Presentation context
 
-The supplied schedule lists student ID **2025-37299** as a **solo demo on Thursday, December 3, 2026, 9:00–9:10 AM**. Computer setup is expected to take no more than two minutes. The demo guidance says the presentation is 5–10 minutes and may use one or two slides (or no slides); it also lists five minutes per student for Q&A. Confirm with the instructor how the class schedule allocates Q&A relative to the 10-minute slot.
+This guide documents the individual CloudQuiz project demonstration,
+including the architecture, implementation, verification results,
+live demonstration sequence, and technical Q&A preparation.
+
+The system was verified using local Docker Compose. No public
+cloud deployment is claimed.
+
+Use the current course instructions for any resubmission
+or follow-up presentation.
 
 ## Verification status to be aware of
 
