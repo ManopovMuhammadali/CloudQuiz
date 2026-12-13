@@ -1,18 +1,63 @@
-# Publish CloudQuiz to GitHub
+# CloudQuiz — Repository Guide
 
-The project is ready locally, but a GitHub repository has not been created from this session. Create an empty repository in your GitHub account (for example, `CloudQuiz`) and copy its HTTPS URL.
+GitHub repository:
+https://github.com/ManopovMuhammadali/CloudQuiz
 
-From Terminal, after changing into the extracted `CloudQuiz_Project` folder:
+## Project contents
 
-```bash
-git init -b main
-git add .
-git status
-git commit -m "Build CloudQuiz cloud examination service"
-git remote add origin <PASTE-YOUR-NEW-REPOSITORY-HTTPS-URL>
-git push -u origin main
-```
+This repository contains:
+- FastAPI backend
+- PostgreSQL database models
+- Interactive quiz frontend
+- Automated tests
+- Docker Compose deployment
+- Nginx load balancer
+- Load testing script
+- Project and demonstration documentation
 
-Check `git status` before committing. The `.gitignore` excludes `.env`, local SQLite databases, Python caches, and test caches. Never commit `.env` or real passwords.
+## Run locally
 
-After pushing, replace the GitHub repository placeholder in `CloudQuiz_Solo_Project_Plan.docx` with the actual URL, then upload the completed plan if the instructor requests the form separately.
+Requirements:
+- Docker Desktop
+- Docker Compose
+
+Clone the repository:
+
+    git clone https://github.com/ManopovMuhammadali/CloudQuiz.git
+
+    cd CloudQuiz
+
+Create your environment file:
+
+    cp .env.example .env
+
+Edit .env and set a strong local database password.
+
+Build and start three application replicas:
+
+    docker compose up --build --scale quiz-api=3 -d
+
+Open:
+
+    http://localhost:8080
+
+Check the system:
+
+    docker compose ps
+
+    curl http://localhost:8080/health
+
+Stop the application:
+
+    docker compose down
+
+## Security
+
+Never upload .env or actual database credentials.
+Use .env.example as a template.
+
+## Deployment scope
+
+This repository demonstrates a local Docker Compose
+deployment. It does not claim an existing public-cloud
+deployment.
